@@ -3,6 +3,7 @@ import path from 'path'
 import { NextResponse } from 'next/server'
 
 const APP_WORK_DIR = path.join(process.cwd(), 'app', 'work')
+const ARCHIVE_DATA_PATH = path.join(process.cwd(), 'lib', 'archiveData.js')
 const PUBLIC_IMAGES_DIR = path.join(process.cwd(), 'public', 'images')
 const MAX_IMAGE_DIMENSION = 1800
 const OPTIMIZED_IMAGE_QUALITY = 64
@@ -80,6 +81,25 @@ const hasCategoriesArray = (content, slug) => {
   return content.includes(`const ${slug} = [`)
 }
 
+const resolveCategoriesTarget = async (parentSlug) => {
+  const pagePath = path.join(APP_WORK_DIR, parentSlug, 'page.js')
+  const pageContent = await fs.readFile(pagePath, 'utf8')
+  if (hasCategoriesArray(pageContent, parentSlug)) {
+    return { filePath: pagePath, content: pageContent }
+  }
+
+  try {
+    const archiveContent = await fs.readFile(ARCHIVE_DATA_PATH, 'utf8')
+    if (hasCategoriesArray(archiveContent, parentSlug)) {
+      return { filePath: ARCHIVE_DATA_PATH, content: archiveContent }
+    }
+  } catch {
+    // Fall back when shared archiveData.js is absent
+  }
+
+  return null
+}
+
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 const isCompressionAvailable = async () => {
@@ -103,12 +123,13 @@ const getParentPanels = async () => {
     const pagePath = path.join(APP_WORK_DIR, slug, 'page.js')
 
     try {
-      const content = await fs.readFile(pagePath, 'utf8')
+      await fs.access(pagePath)
+      const target = await resolveCategoriesTarget(slug)
 
       panels.push({
         slug,
         label: toTitle(slug),
-        supportsCategories: hasCategoriesArray(content, slug),
+        supportsCategories: Boolean(target),
       })
     } catch {
       // Ignore directories that are not valid parent panel pages.
@@ -334,16 +355,19 @@ export async function POST(request) {
     const warningMessages = []
 
     if (selectedParent.supportsCategories) {
-      const parentPagePath = path.join(APP_WORK_DIR, parentPanel, 'page.js')
-      const parentPageContent = await fs.readFile(parentPagePath, 'utf8')
-      const updatedParentContent = insertCategory({
-        content: parentPageContent,
-        title: panelName,
-        slug: newSlug,
-        image: webPhotos[0],
-        parentSlug: parentPanel
-      })
-      await fs.writeFile(parentPagePath, updatedParentContent, 'utf8')
+      const target = await resolveCategoriesTarget(parentPanel)
+      if (target) {
+        const updatedContent = insertCategory({
+          content: target.content,
+          title: panelName,
+          slug: newSlug,
+          image: webPhotos[0],
+          parentSlug: parentPanel
+        })
+        await fs.writeFile(target.filePath, updatedContent, 'utf8')
+      } else {
+        warningMessages.push('Panel was created, but categories list target could not be resolved.')
+      }
     } else {
       warningMessages.push('Panel was created, but this parent page has no categories slider list to auto-insert into yet.')
     }
@@ -397,16 +421,17 @@ export async function DELETE(request) {
 
     let warning;
 
-    const parentPagePath = path.join(APP_WORK_DIR, parentPanel, 'page.js')
-    const parentPageContent = await fs.readFile(parentPagePath, 'utf8')
-
     try {
-      const updatedParentContent = removeCategoryBySlug({
-        content: parentPageContent,
+      const target = await resolveCategoriesTarget(parentPanel)
+      if (!target) {
+        throw new Error('Parent categories list not found.')
+      }
+      const updatedContent = removeCategoryBySlug({
+        content: target.content,
         slug: panelSlug,
         parentSlug: parentPanel
       })
-      await fs.writeFile(parentPagePath, updatedParentContent, 'utf8')
+      await fs.writeFile(target.filePath, updatedContent, 'utf8')
     } catch {
       warning = 'Panel folders were removed, but no matching parent slider entry was found to remove.'
     }
