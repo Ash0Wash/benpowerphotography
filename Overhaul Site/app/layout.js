@@ -1,21 +1,17 @@
-import { Inter, Playfair_Display } from 'next/font/google';
+import '@fontsource/plus-jakarta-sans/latin-400.css';
+import '@fontsource/plus-jakarta-sans/latin-500.css';
+import '@fontsource/plus-jakarta-sans/latin-600.css';
+import '@fontsource/playfair-display/latin-400.css';
+import '@fontsource/playfair-display/latin-400-italic.css';
+import '@fontsource/playfair-display/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
 import './globals.css';
+import { Toaster } from 'sonner';
 import ClientNav from './components/ClientNav';
 import ScrollToTop from './components/ScrollToTop';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from "@vercel/analytics/react";
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  variable: '--font-playfair',
-  display: 'swap',
-});
 
 export const metadata = {
   metadataBase: new URL('https://www.benpowerphotography.com'),
@@ -87,7 +83,7 @@ const personSchema = {
   '@type': 'Person',
   '@id': 'https://www.benpowerphotography.com/#person',
   name: 'Ben Power',
-  jobTitle: 'Lead Concert & Music Photographer, Co-Owner',
+  jobTitle: 'Lead Photographer',
   url: 'https://www.benpowerphotography.com',
   email: 'contact@benpowerphotography.com',
   sameAs: [
@@ -120,7 +116,7 @@ const personSchema = {
     'Live Music Photojournalism',
     'Commercial Music Buyouts',
   ],
-  description: 'Ben Power is a Los Angeles and San Diego concert, event, and portrait photographer. He is also the Lead Photographer and Co-Owner of Not On Stage (notonstage.com), an established live music publication.',
+  description: 'Ben Power is a Los Angeles and San Diego concert, event, and portrait photographer. He is the Lead Photographer at Not On Stage (notonstage.com), an established live music publication.',
 };
 
 // JSON-LD ProfessionalService / LocalBusiness Schema: high local search visibility & pricing catalog
@@ -254,34 +250,47 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
       </head>
-      <body className={`${inter.variable} ${playfair.variable}`}>
+      <body>
         <ClientNav />
         <main>
           {children}
         </main>
         <ScrollToTop />
         <footer className="footer">
-          <div className="footer-inner">
-            <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
+          <div className="container footer-inner">
+            <div className="footer-links">
               <a href="mailto:contact@benpowerphotography.com" className="footer-email">
                 contact@benpowerphotography.com
               </a>
-              <span style={{ color: 'var(--text-muted)' }}>·</span>
-              <a href="https://notonstage.com" target="_blank" rel="noopener noreferrer" className="footer-email" style={{ color: 'var(--accent)' }}>
-                Not On Stage
+              <span className="footer-sep" aria-hidden="true">/</span>
+              <a href="https://notonstage.com" target="_blank" rel="noopener noreferrer" className="footer-email footer-accent">
+                Not On Stage ↗
               </a>
-              <span style={{ color: 'var(--text-muted)' }}>·</span>
+              <span className="footer-sep" aria-hidden="true">/</span>
               <a href="https://instagram.com/benpowerphoto" target="_blank" rel="noopener noreferrer" className="footer-email">
                 @benpowerphoto
               </a>
             </div>
             <div className="footer-copy">
-              © {new Date().getFullYear()} Ben Power Photography. Los Angeles & San Diego. All rights reserved.
+              {`© ${new Date().getFullYear()} Ben Power Photography · Los Angeles & San Diego`}
             </div>
           </div>
         </footer>
         <SpeedInsights />
         <Analytics />
+        <Toaster
+          position="bottom-left"
+          toastOptions={{
+            style: {
+              background: '#121110',
+              color: '#f5f0eb',
+              border: '1px solid rgba(201, 169, 110, 0.35)',
+              borderRadius: '2px',
+              fontFamily: "var(--font-sans)",
+              fontSize: '0.88rem',
+            },
+          }}
+        />
       </body>
     </html>
   );

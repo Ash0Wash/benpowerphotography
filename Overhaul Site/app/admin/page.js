@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import { toast } from 'sonner';
 
 export default function AdminPage() {
   const [items, setItems] = useState([]);
@@ -94,13 +95,15 @@ export default function AdminPage() {
       const data = await res.json();
       if (res.ok) {
         setHasChanges(false);
-        setSaveMessage('✓ Homepage hero updated successfully (' + items.filter((i) => i.enabled).length + ' photos active)');
+        const msg = 'Homepage hero updated (' + items.filter((i) => i.enabled).length + ' photos active)';
+        setSaveMessage('✓ ' + msg);
+        toast.success(msg);
         setTimeout(() => setSaveMessage(null), 5000);
       } else {
-        alert('Save failed: ' + (data.error || 'Unknown error'));
+        toast.error('Save failed: ' + (data.error || 'Unknown error'));
       }
     } catch (err) {
-      alert('Save failed: ' + err.message);
+      toast.error('Save failed: ' + err.message);
     } finally {
       setSaving(false);
     }
@@ -133,7 +136,7 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="container" style={{ padding: '3rem 1rem 8rem', maxWidth: '1200px' }}>
+    <div className="container" style={{ paddingTop: '3rem', paddingBottom: '10rem', maxWidth: '1200px' }}>
       {/* Top Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '2.5rem', borderBottom: '1px solid var(--glass-border)', paddingBottom: '1.5rem' }}>
         <div>

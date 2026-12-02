@@ -190,3 +190,41 @@ Following creative review, the entire site was purged of generic "AI SaaS" trope
    - Seamlessly falls back to `defaultHeroImages` if the file is unavailable.
    - Renders the chosen frame directly in SSR HTML with `priority` preloading, guaranteeing zero load flash.
 
+---
+
+## 10. Anti-Slop Visual Architecture & Functional Polish
+
+### Design Direction (`Overhaul Site/DESIGN.md`)
+Informed by principles for eliminating generic "AI slop" patterns while keeping the signature darkroom palette (`#0a0a0a`, `#121110`, `#f5f0eb`, `#c9a96e`) and all site functionality intact:
+
+1. **Self-Hosted Editorial Typography (`@fontsource`):**
+   - Replaced default sans styling (`Inter`) with self-hosted **Plus Jakarta Sans** (`@fontsource/plus-jakarta-sans`), paired with **Playfair Display** (`@fontsource/playfair-display`) for serif headings and **IBM Plex Mono** (`@fontsource/ibm-plex-mono`) strictly for archival indices, specifications, and pricing units.
+2. **Removed Formulaic Eyebrows & Pill-Button Spam:**
+   - Removed mechanical all-caps dashed eyebrow labels placed above headings across `/`, `/services`, `/work`, `/about`, and `/contact`.
+   - Replaced pill buttons (`border-radius: 9999px`) and bouncy rounded box stacks with crisp `0px`–`2px` architectural corners, `1px` structural hairline rules, and single-primary-action hierarchy per viewport zone (`btn-primary` + understated `editorial-text-link` text links).
+3. **Hero Directional Scrim & Alignment Spine:**
+   - Added a matte left-to-right + bottom hero gradient overlay in `app/globals.css` (`hero-bg::after`) so left-aligned hero typography remains effortless to read over bright stage lights without smeared CSS text-shadow halos, leaving the right 65% of each concert frame vivid and unobstructed.
+   - Removed the 600ms opacity `fadeIn` delay in `HeroBackground.js` for immediate first-frame paint.
+   - Fixed the horizontal `.container` padding collision on `app/page.js` so the hero, credits ledger, galleries, tour routing split, closing dispatch, and footer align strictly to one shared container spine (`max-width: 1400px`).
+4. **Navbar & Footer Polish:**
+   - Made the sticky header high-opacity (`rgba(10, 10, 10, 0.92)` / solid `#0a0a0a` on scroll) with crisp baseline active states so scrolling copy never bleeds behind navigation links.
+   - Fixed the missing space in footer copyright (`© 2026 Ben Power Photography`) and added right-edge desktop footer padding (`5.75rem`) so `.scroll-to-top` clears footer copy cleanly across all pages.
+   - Removed sticky post-click focus rings (`:focus-visible` only) and tightened mobile drawer transitions (`150ms`).
+5. **Layout & Form Craft Across Inner Pages:**
+   - **Services (`/services`):** Indexed `01`–`04` production rate sheet with readable unit contrast (`#b8b1a9`), inline text booking links, and balanced two-column editorial split for *The Not On Stage Connection* (eliminating the empty right void).
+   - **Work (`/work`, `/work/concerts`, `/work/portraits`):** Removed light-mode `#eaeaea` border fallbacks, framed `category-card` prints cleanly without border boxes, updated `/work` summary copy to reflect all four disciplines including automotive (`cars`), and added `priority`/`sizes` attributes for faster card paint. Extracted concert/portrait indices to shared `lib/archiveData.js` to avoid duplication.
+   - **About (`/about`):** Replaced tall zig-zag rows with a top-aligned asymmetric editorial biography split + structured spec ledger (`Base`, `Focus`, `Publication`, `Inquiries`), eliminating the upper-right empty space.
+   - **Contact (`/contact`):** Powered "Type of Shoot" with `@radix-ui/react-select` (eliminating native `<select>` double arrows and baseline offset with full typeahead, portal collision handling, and `48px` row alignment), fixed `.budget-tier-label` specificity collision so amounts stack cleanly above subtitles, un-boxed the left `Tour & Session Notes` block, and framed `contact-field.jpg` (`4/3`) to balance both columns cleanly.
+6. **Accessible UI Foundations & Specialists (`zsCGS-Yzjnw` Workflow):**
+   - Replaced hand-coded overlays with custom-themed Obsidian & Brass (`0px`–`2px` radius) foundation primitives so zero default template styling bleeds through:
+     - **`@radix-ui/react-select`** for the `/contact` booking dropdown.
+     - **`@radix-ui/react-dialog`** for focus-trapped, Esc-dismissible photography lightboxes (`app/components/Lightbox.js`).
+     - **`vaul`** for a tactile swipe-to-dismiss mobile navigation bottom sheet (`app/components/ClientNav.js`).
+     - **`cmdk`** wrapped in Radix Dialog (`app/components/ArchiveSearchModal.js`, opened via navbar Search button or `Ctrl/Cmd+K`) to jump directly across all 25 concerts, 6 portrait sessions, Street, Cars, Services, and Contact.
+     - **`sonner`** (`<Toaster />` in `app/layout.js`) replacing blocking `window.alert(...)` calls across `/contact`, `/admin`, `GalleryClient`, and `PressClient`.
+     - **`lucide-react`** consistent thin architectural strokes across navigation, lightboxes, selects, scroll-to-top, and primary buttons.
+7. **Build & Live Browser Verification:**
+   - Verified `eslint` (0 errors across all edited/created files), `npm run build` (`55/55` routes compiled cleanly), and desktop (`1440x900`) + mobile (`390x844`) interactive checks across `cmdk` search, Radix Lightbox dialog, Radix Select dropdown, `vaul` drawer, and `/admin`.
+
+
+

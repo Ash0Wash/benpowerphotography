@@ -6,10 +6,10 @@ export default function HeroBackground({ hero }) {
   }
 
   return (
-    <div style={{ width: '100%', height: '100%', animation: 'fadeIn 0.6s ease-in' }}>
+    <div style={{ width: '100%', height: '100%' }}>
       <ProtectedImage 
         src={hero.src}
-        alt="Hero background"
+        alt={hero.title ? `${hero.title} — Ben Power Photography` : 'Concert photography by Ben Power'}
         fill
         priority
         quality={90}

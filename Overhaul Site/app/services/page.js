@@ -16,15 +16,14 @@ export const metadata = {
 const packages = [
   {
     id: 'tour-stop',
-    name: 'Turnkey Tour Stop Photo Pack',
+    name: 'Tour Stop Photo Pack',
     price: '$650 – $900',
     unit: 'per date',
     lead: 'Built for touring artists, tour managers, and publicists who need social recap assets immediately without waiting weeks for a gallery.',
     items: [
-      '10 edited hero selects delivered by 8:00 AM next morning for recap reels and stories',
+      '10 edited hero selects delivered next morning for recap reels and stories',
       '35+ full high-resolution performance and crowd photos within 48 hours',
       'Full commercial promotional buyout rights (socials, tour recap ads, merch promos, PR)',
-      'Bonus: Editorial review feature and concert gallery placement on Not On Stage (notonstage.com)',
     ],
     cta: 'Book a Tour Stop',
     ctaLink: '/contact?service=tour-stop',
@@ -78,37 +77,39 @@ const packages = [
 
 export default function ServicesPage() {
   return (
-    <div className="container" style={{ paddingBottom: '5rem' }}>
+    <div className="container" style={{ paddingBottom: '4rem' }}>
       {/* Header */}
       <div className="section-header" style={{ paddingBottom: '2rem' }}>
-        <p className="hero-subtitle" style={{ marginBottom: '0.5rem' }}>Packages &amp; Rates</p>
-        <h1 style={{ marginBottom: '1rem' }}>Tour &amp; Editorial Services</h1>
-        <p style={{ color: 'var(--text-secondary)', maxWidth: '640px', fontSize: '1.05rem', lineHeight: '1.7' }}>
-          Visual packages built for the pace of modern live music. Every image is individually hand-edited from scratch—no batch presets, no automated shortcuts.
+        <h1 style={{ marginBottom: '0.85rem' }}>Tour &amp; Editorial Services</h1>
+        <p style={{ color: 'var(--text-secondary)', maxWidth: '620px', fontSize: '1.02rem', lineHeight: '1.7' }}>
+          Visual coverage built for the turnaround speed of modern live music. Every image is hand-edited from scratch with zero batch presets or automated shortcuts.
         </p>
       </div>
 
-      {/* Editorial Rate Cards */}
+      {/* Editorial Rate Sheet */}
       <div className="rate-cards-list">
-        {packages.map((pkg) => (
+        {packages.map((pkg, index) => (
           <div key={pkg.id} className="rate-card-row">
             <div className="rate-card-left">
+              <span className="rate-index">0{index + 1}</span>
               <h2 className="rate-card-title">{pkg.name}</h2>
               <div className="rate-card-price">
                 <span>{pkg.price}</span>
-                <span className="rate-card-unit"> / {pkg.unit}</span>
+                <span className="rate-card-unit">/ {pkg.unit}</span>
               </div>
               <p className="rate-card-lead">{pkg.lead}</p>
-              <Link href={pkg.ctaLink} className="hero-cta" style={{ display: 'inline-flex', marginTop: '1.25rem', padding: '0.75rem 1.75rem', fontSize: '0.85rem' }}>
-                {pkg.cta} →
-              </Link>
+              <div style={{ marginTop: '1.5rem' }}>
+                <Link href={pkg.ctaLink} className="editorial-text-link">
+                  {pkg.cta} →
+                </Link>
+              </div>
             </div>
 
             <div className="rate-card-right">
               <ul className="rate-deliverables-list">
                 {pkg.items.map((item, idx) => (
                   <li key={idx}>
-                    <span className="rate-dot">—</span>
+                    <span className="rate-dot" aria-hidden="true">—</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -118,28 +119,49 @@ export default function ServicesPage() {
         ))}
       </div>
 
-      {/* Grounded Note on Not On Stage */}
-      <div className="editorial-note-box">
-        <h3>The Not On Stage Connection</h3>
-        <p>
-          I co-own and shoot lead for{' '}
-          <a href="https://notonstage.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
-            Not On Stage (notonstage.com)
-          </a>
-          , an independent live music publication with over 970 published concert galleries and direct editorial relationships with Universal Music Group&apos;s 1824 and major touring PR firms.
-        </p>
-        <p style={{ marginTop: '0.75rem', color: 'var(--text-secondary)' }}>
-          When you book a tour stop or retainer, your show can also be featured with live review coverage directly on Not On Stage, giving your date authentic editorial press alongside commercial tour visual assets.
-        </p>
+      {/* Asymmetric Editorial Split: Not On Stage */}
+      <div className="editorial-split-band">
+        <div>
+          <h3 style={{ fontSize: 'clamp(1.4rem, 2.3vw, 1.85rem)', marginBottom: '0.5rem' }}>The Not On Stage Connection</h3>
+          <div className="editorial-split-facts">
+            <div className="editorial-split-fact">
+              <span>Outlet</span>
+              <strong>notonstage.com</strong>
+            </div>
+            <div className="editorial-split-fact">
+              <span>Published Archive</span>
+              <strong>970+ Concert Galleries</strong>
+            </div>
+            <div className="editorial-split-fact">
+              <span>Touring Press Network</span>
+              <strong>UMG 1824 &amp; Major PR Firms</strong>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.98rem', lineHeight: '1.75', marginBottom: '1rem' }}>
+            I serve as Lead Photographer for{' '}
+            <a href="https://notonstage.com" target="_blank" rel="noopener noreferrer" className="contact-link">
+              Not On Stage
+            </a>
+            , an independent live music publication with over 970 published concert galleries and direct editorial relationships with Universal Music Group&apos;s 1824 and major touring publicists.
+          </p>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.98rem', lineHeight: '1.75' }}>
+            When you book a tour stop or retainer, your show can also be featured with live review coverage directly on Not On Stage, pairing commercial tour assets with independent editorial press.
+          </p>
+        </div>
       </div>
 
-      {/* Straightforward Bottom Contact Callout */}
-      <div style={{ textAlign: 'center', marginTop: '4rem', padding: '3rem 1rem', borderTop: '1px solid var(--glass-border)' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '0.75rem' }}>Have upcoming tour dates or an album rollout?</h2>
-        <p style={{ color: 'var(--text-secondary)', maxWidth: '520px', margin: '0 auto 1.5rem', lineHeight: '1.6' }}>
-          Drop your city, venue, and date in the booking form. I typically reply within a few hours to confirm routing.
-        </p>
-        <Link href="/contact" className="hero-cta" style={{ background: 'var(--accent)', color: 'var(--bg-primary)' }}>
+      {/* Direct Booking Dispatch */}
+      <div className="services-dispatch-cta">
+        <div>
+          <h2 style={{ fontSize: 'clamp(1.45rem, 2.5vw, 1.9rem)', marginBottom: '0.45rem' }}>Have upcoming tour dates or an album rollout?</h2>
+          <p style={{ color: 'var(--text-secondary)', maxWidth: '520px', lineHeight: '1.6' }}>
+            Send your city, venue, and target dates. I usually reply within a few hours to confirm routing and photo pit credentials.
+          </p>
+        </div>
+        <Link href="/contact" className="btn-primary">
           Check Date Availability →
         </Link>
       </div>

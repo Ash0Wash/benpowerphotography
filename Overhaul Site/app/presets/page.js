@@ -137,7 +137,7 @@ export default function PresetsPage() {
         <div className="editorial-advantage-card">
           <h2>Developed in the Pit Across 970+ Shows</h2>
           <p style={{ color: 'var(--text-secondary)', lineHeight: '1.8', marginTop: '1rem' }}>
-            As Lead Photographer and Co-Owner of <strong>Not On Stage</strong> and a working concert photographer covering shows across Los Angeles and San Diego, I built these presets out of absolute necessity. When you need to deliver 10 edited hero selects to an artist&apos;s tour manager by 8:00 AM the morning after a midnight show, you don&apos;t have hours to troubleshoot blown-out red LED channels. These profiles do the heavy lifting instantly.
+            As Lead Photographer at <strong>Not On Stage</strong> and a working concert photographer covering shows across Los Angeles and San Diego, I built these presets out of absolute necessity. When you need to deliver 10 edited hero selects to an artist&apos;s tour manager by 8:00 AM the morning after a midnight show, you don&apos;t have hours to troubleshoot blown-out red LED channels. These profiles do the heavy lifting instantly.
           </p>
         </div>
       </section>

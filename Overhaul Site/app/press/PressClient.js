@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { toast } from 'sonner';
 import ProtectedImage from '../components/ProtectedImage';
 import Lightbox from '../components/Lightbox';
 
@@ -26,13 +27,13 @@ export default function PressClient({ initialImages }) {
         const data = await response.json();
         
         if (data.success) {
-          // Remove from local state
           setImages(images.filter(img => img.src !== imagePath));
+          toast.success('Removed image from press view');
         } else {
-          alert('Failed to delete image: ' + data.error);
+          toast.error('Failed to remove image: ' + data.error);
         }
       } catch (err) {
-        alert('Error deleting image: ' + err.message);
+        toast.error('Error removing image: ' + err.message);
       }
     }
   };

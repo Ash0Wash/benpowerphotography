@@ -1,8 +1,9 @@
+import Link from 'next/link';
 import ProtectedImage from '../components/ProtectedImage';
 
 export const metadata = {
   title: 'About Ben Power | Los Angeles & San Diego Photographer',
-  description: 'Ben Power is a Los Angeles and San Diego photographer with over 5 years of experience in concert, portrait, and street photography. Co-owner of Not On Stage.',
+  description: 'Ben Power is a Los Angeles and San Diego photographer with over 5 years of experience in concert, portrait, and street photography. Lead Photographer at Not On Stage.',
   alternates: {
     canonical: 'https://www.benpowerphotography.com/about',
   },
@@ -23,7 +24,7 @@ const faqSchema = {
       name: 'Who is Ben Power Photography?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Ben Power is a professional photographer based in Los Angeles and San Diego, California. He specializes in live music concert photography, portrait photography, and street photography, and is the Co-Owner and Lead Photographer at Not On Stage (notonstage.com).',
+        text: 'Ben Power is a professional photographer based in Los Angeles and San Diego, California. He specializes in live music concert photography, portrait photography, and street photography, and is the Lead Photographer at Not On Stage (notonstage.com).',
       },
     },
     {
@@ -60,68 +61,100 @@ export default function About() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <div className="container">
+      <div className="container" style={{ paddingBottom: '2.5rem' }}>
         <div className="section-header">
           <h1>About Ben Power</h1>
         </div>
 
-        <div className="about-section">
-          <div className="about-image-wrapper" style={{ position: 'relative', height: '600px' }}>
+        {/* Primary Top-Aligned Editorial Biography Split */}
+        <div className="about-feature">
+          <div className="about-media-frame">
             <ProtectedImage
               src="/images/misc/about-barn.jpg"
               alt="Ben Power Photography based in Los Angeles for concerts and portraits"
               fill
+              priority
+              sizes="(max-width: 900px) 100vw, 42vw"
             />
           </div>
-          <div className="about-text">
+
+          <div className="about-copy-col">
             <p className="about-bio">
-              I&apos;m a Los Angeles and San Diego based photographer with over five years of experience capturing the world through my lens. Rooted in California and shooting globally, my work spans live music, portraiture, and street photography.
+              I&apos;m a Los Angeles and San Diego photographer with over five years of experience shooting live music, artist portraiture, and street photography across Southern California and on the road.
             </p>
             <p className="about-detail">
-              My work has been featured in art shows across Los Angeles, San Diego, and Ventura, bringing my visual style to audiences throughout California and beyond.
-            </p>
-          </div>
-        </div>
-
-        <div className="about-section" style={{ flexDirection: 'row-reverse' }}>
-          <div className="about-image-wrapper" style={{ position: 'relative', height: '600px' }}>
-            <ProtectedImage
-              src="/images/misc/about-streetlight.jpg"
-              alt="Ben Power street photography in Los Angeles"
-              fill
-            />
-          </div>
-          <div className="about-text">
-            <p className="about-bio" style={{ marginBottom: '1.5rem' }}>
-              I specialize in live music and concert photography, having covered 25+ shows at venues across Los Angeles and San Diego. I&apos;m also the Lead Photographer and Co-Owner of{' '}
+              I serve as Lead Photographer at{' '}
               <a
                 href="https://notonstage.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '4px' }}
+                className="contact-link"
               >
                 Not On Stage
               </a>
-              , an independent publication with over 970 published concert galleries. My approach is centered on freezing the true energy, motion, and emotion of a live performance.
+              , an independent publication with more than 970 published concert galleries, alongside covering club shows, theater tours, and festivals throughout Los Angeles and San Diego. My work has also been shown in physical art exhibitions across LA, San Diego, and Ventura.
             </p>
             <p className="about-detail">
-              Whether I&apos;m shooting portraits, concerts, or street photography, I bring technical precision and an eye for real moments to every project. I hand-edit every single frame from scratch. Based in Los Angeles &amp; San Diego, available globally.
+              Every frame is color-graded and finished by hand from scratch. I never run through batch presets, so galleries match the actual light and mood in the room.
             </p>
-            <p className="about-detail" style={{ marginTop: '1.5rem' }}>
-              <strong>Contact:</strong>{' '}
-              <a href="mailto:contact@benpowerphotography.com" className="contact-link">
-                contact@benpowerphotography.com
-              </a>
-              {' '}·{' '}
-              <a
-                href="https://instagram.com/benpowerphoto"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-link"
-              >
-                @benpowerphoto
-              </a>
+
+            <div className="about-specs-table">
+              <div className="about-spec-row">
+                <span className="about-spec-label">Base</span>
+                <span className="about-spec-val">Los Angeles &amp; San Diego, CA (Worldwide Touring)</span>
+              </div>
+              <div className="about-spec-row">
+                <span className="about-spec-label">Focus</span>
+                <span className="about-spec-val">Concerts, Tour Routing, Band Press / EPKs, Portraits</span>
+              </div>
+              <div className="about-spec-row">
+                <span className="about-spec-label">Publication</span>
+                <span className="about-spec-val">
+                  Lead Photographer —{' '}
+                  <a href="https://notonstage.com" target="_blank" rel="noopener noreferrer" className="contact-link">
+                    Not On Stage
+                  </a>
+                </span>
+              </div>
+              <div className="about-spec-row">
+                <span className="about-spec-label">Inquiries</span>
+                <span className="about-spec-val">
+                  <a href="mailto:contact@benpowerphotography.com" className="contact-link">
+                    contact@benpowerphotography.com
+                  </a>
+                  {' · '}
+                  <a href="https://instagram.com/benpowerphoto" target="_blank" rel="noopener noreferrer" className="contact-link">
+                    @benpowerphoto
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Secondary Photographic Dispatch */}
+        <div className="about-secondary-band">
+          <div>
+            <h2 style={{ fontSize: 'clamp(1.45rem, 2.5vw, 2rem)', marginBottom: '0.85rem' }}>Built for pit access, rehearsal rooms, and quick turnarounds</h2>
+            <p className="about-detail" style={{ marginBottom: '1.5rem' }}>
+              Available for single-date Southern California tour stops, album press campaigns, studio portraits, and multi-city tour retainers with 8:00 AM next-morning select delivery.
             </p>
+            <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+              <Link href="/contact" className="btn-primary">
+                Book a Shoot →
+              </Link>
+              <Link href="/work" className="editorial-text-link">
+                Explore Work
+              </Link>
+            </div>
+          </div>
+          <div className="about-media-frame about-media-frame--landscape">
+            <ProtectedImage
+              src="/images/misc/about-streetlight.jpg"
+              alt="Ben Power street photography in Los Angeles"
+              fill
+              sizes="(max-width: 900px) 100vw, 48vw"
+            />
           </div>
         </div>
       </div>

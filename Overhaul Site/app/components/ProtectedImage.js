@@ -11,7 +11,13 @@ export default function ProtectedImage({ src, alt, fill, width, height, classNam
     <div 
       className={`protected-image-wrapper ${className || ''}`}
       onContextMenu={handleContextMenu}
-      style={{ position: 'relative', width: fill ? '100%' : (width || '100%'), height: fill ? '100%' : (height ? height : 'auto'), ...style }}
+      style={{
+        position: 'relative',
+        backgroundColor: 'var(--bg-card)',
+        width: fill ? '100%' : (width || '100%'),
+        height: fill ? '100%' : (height ? height : 'auto'),
+        ...style,
+      }}
     >
       {unoptimized ? (
         <img

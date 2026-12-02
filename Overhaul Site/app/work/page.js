@@ -15,29 +15,35 @@ const categories = [
 
 export default function Work() {
   return (
-    <div className="container">
+    <div className="container" style={{ paddingBottom: '2rem' }}>
       <div className="section-header">
         <h1>Work</h1>
       </div>
       <div className="category-grid">
-        {categories.map((cat) => (
+        {categories.map((cat, idx) => (
           <Link href={`/work/${cat.slug}`} className="category-card" key={cat.slug}>
-            <div className="category-card-image" style={{ width: '100%', height: '100%', position: 'relative' }}>
-              <ProtectedImage src={cat.cover} alt={cat.name} fill />
+            <div className="category-card-image">
+              <ProtectedImage src={cat.cover} alt={cat.name} fill priority sizes="(max-width: 768px) 100vw, 50vw" />
             </div>
             <div className="category-card-overlay"></div>
             <div className="category-card-content">
-              <h2 className="category-card-title">{cat.name}</h2>
+              <div className="category-card-meta">
+                <span className="category-card-index">0{idx + 1}</span>
+                <h2 className="category-card-title">{cat.name}</h2>
+              </div>
               <div className="category-card-count">{cat.count}</div>
             </div>
           </Link>
         ))}
       </div>
 
-      <div className="seo-content" style={{ padding: '2rem', background: 'var(--bg-secondary, transparent)', borderTop: '1px solid var(--border-color, #eaeaea)', textAlign: 'center' }}>
-        <p style={{ maxWidth: '800px', margin: '0 auto', lineHeight: '1.6', color: 'var(--text-secondary, #666)' }}>
-          Whether I'm in the photo pit at a sold-out show or taking some stylized portrait photos, I'm all about capturing emotion and energy. Take a look through the galleries above to see some of my favorite shots across live music, portraits, and street photography.
+      <div className="gallery-endnote">
+        <p>
+          Whether shooting from the pit at a sold-out theater show or working on location around Southern California, every gallery focuses on movement, natural expression, and atmosphere across live music, portraits, street photography, and automotive work.
         </p>
+        <Link href="/contact" className="editorial-text-link">
+          Book a Shoot →
+        </Link>
       </div>
     </div>
   );

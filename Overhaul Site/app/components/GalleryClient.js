@@ -1,10 +1,12 @@
 'use client';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
+import { toast } from 'sonner';
 import ProtectedImage from './ProtectedImage';
 import Lightbox from './Lightbox';
 import Masonry from './Masonry';
 
 export default function GalleryClient({ images, folderPath, title }) {
+  const [prevImages, setPrevImages] = useState(images);
   const [imageList, setImageList] = useState(images);
   const [isOpen, setIsOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -13,9 +15,10 @@ export default function GalleryClient({ images, folderPath, title }) {
   const [isSaving, setIsSaving] = useState(false);
   const isDraggingRef = useRef(false);
 
-  useEffect(() => {
+  if (images !== prevImages) {
+    setPrevImages(images);
     setImageList(images);
-  }, [images]);
+  }
 
   const formattedImages = imageList.map(img => {
     // Check if img is an object (new behavior) or string (old behavior fallback)
@@ -96,8 +99,10 @@ export default function GalleryClient({ images, folderPath, title }) {
           folderPath
         })
       });
+      toast.success('Gallery order saved');
     } catch (err) {
       console.error('Error saving image order:', err);
+      toast.error('Could not save gallery order');
     } finally {
       setIsSaving(false);
     }

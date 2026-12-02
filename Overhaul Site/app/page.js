@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import fs from 'fs';
 import path from 'path';
+import { ArrowRight } from 'lucide-react';
 import ProtectedImage from './components/ProtectedImage';
 import HeroBackground from './components/HeroBackground';
 
@@ -87,22 +88,22 @@ export default function Home() {
         <div className="hero-bg">
           <HeroBackground hero={randomHero} />
         </div>
-        <div className="hero-content">
-          <p className="hero-subtitle">Los Angeles · San Diego · Worldwide</p>
-          <h1 className="hero-title">Ben Power</h1>
-          <p className="hero-description">
-            Live music concert photography, tour visual packages, and band press portraits across Southern California. Hand-editing every frame from the pit to backstage.
-          </p>
-          <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '2rem' }}>
-            <Link href="/services" className="hero-cta" style={{ background: 'var(--accent)', color: 'var(--bg-primary)' }}>
-              Tour Packages & Rates
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </Link>
-            <Link href="/work" className="hero-cta">
-              View Work
-            </Link>
+        <div className="container hero-inner">
+          <div className="hero-content">
+            <h1 className="hero-title">Ben Power</h1>
+            <p className="hero-location">Los Angeles &amp; San Diego — Worldwide</p>
+            <p className="hero-description">
+              Live music concert photography, tour visual packages, and band press portraits across Southern California. Every frame hand-edited from the pit to backstage.
+            </p>
+            <div className="hero-actions">
+              <Link href="/work" className="btn-primary">
+                See Work
+                <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+              <Link href="/services" className="editorial-text-link">
+                Tour &amp; Pricing →
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -112,7 +113,7 @@ export default function Home() {
         <div className="container">
           <div className="editorial-credits-inner">
             <div className="credits-publication">
-              <span className="credits-role">Lead Photographer &amp; Co-Owner</span>
+              <span className="credits-role">Lead Photographer</span>
               <a
                 href="https://notonstage.com"
                 target="_blank"
@@ -124,10 +125,10 @@ export default function Home() {
               <span className="credits-detail">970+ published concert galleries</span>
             </div>
 
-            <div className="credits-divider"></div>
+            <div className="credits-divider" aria-hidden="true"></div>
 
             <div className="credits-roster">
-              <span className="credits-label">Selected Live Coverage:</span>
+              <span className="credits-label">Selected Live Coverage</span>
               <p className="credits-artists">
                 {clientRoster.join(' · ')}
               </p>
@@ -137,76 +138,95 @@ export default function Home() {
               href="https://notonstage.com/coverage"
               target="_blank"
               rel="noopener noreferrer"
-              className="credits-archive-btn"
+              className="credits-archive-link"
             >
-              Full Archive on Not On Stage ↗
+              Not On Stage Archive ↗
             </a>
           </div>
         </div>
       </section>
 
-      {/* Portfolio Categories */}
-      <section className="container" style={{ padding: '2rem 0 4rem' }}>
-        <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem', paddingBottom: '1rem' }}>
-          <div>
-            <p className="hero-subtitle" style={{ marginBottom: '0.25rem' }}>Portfolio</p>
-            <h2 style={{ margin: 0 }}>Galleries</h2>
-          </div>
-          <Link href="/work" style={{ color: 'var(--accent)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+      {/* Portfolio Categories & Tour Ledger */}
+      <section className="container section-block">
+        <div className="section-header-row">
+          <h2 style={{ margin: 0 }}>Selected Galleries</h2>
+          <Link href="/work" className="editorial-text-link">
             All Work →
           </Link>
         </div>
 
         <div className="category-grid">
-          <Link href="/work/concerts" className="category-card">
-            <div className="category-card-image" style={{ width: '100%', height: '100%', position: 'relative' }}>
-               <ProtectedImage src="/images/concerts/cover.jpg" alt="Concerts by Ben Power" fill />
+          <Link href="/work/concerts" className="category-card category-card--wide">
+            <div className="category-card-image">
+               <ProtectedImage src="/images/concerts/cover.jpg" alt="Live concert photography by Ben Power" fill priority sizes="(max-width: 768px) 100vw, 50vw" />
             </div>
             <div className="category-card-overlay"></div>
             <div className="category-card-content">
-              <h2 className="category-card-title">Live Music</h2>
+              <div className="category-card-meta">
+                <span className="category-card-index">01</span>
+                <h3 className="category-card-title">Live Music</h3>
+              </div>
               <div className="category-card-count">25+ Featured Shows</div>
             </div>
           </Link>
           
-          <Link href="/work/portraits" className="category-card">
-            <div className="category-card-image" style={{ width: '100%', height: '100%', position: 'relative' }}>
-               <ProtectedImage src="/images/portraits/cover.jpg" alt="Portraits by Ben Power" fill />
+          <Link href="/work/portraits" className="category-card category-card--wide">
+            <div className="category-card-image">
+               <ProtectedImage src="/images/portraits/cover.jpg" alt="Artist portraits and EPK sessions by Ben Power" fill priority sizes="(max-width: 768px) 100vw, 50vw" />
             </div>
             <div className="category-card-overlay"></div>
             <div className="category-card-content">
-              <h2 className="category-card-title">Portraits &amp; EPK</h2>
+              <div className="category-card-meta">
+                <span className="category-card-index">02</span>
+                <h3 className="category-card-title">Portraits &amp; EPK</h3>
+              </div>
               <div className="category-card-count">Artist Sessions</div>
             </div>
           </Link>
         </div>
 
-        {/* Minimalist Editorial Service Hook */}
-        <div className="editorial-tour-hook">
-          <div className="editorial-tour-text">
-            <span className="credits-role">Tour Stops &amp; Festivals</span>
-            <h3>Next-Morning Selects Delivered by 8:00 AM</h3>
+        {/* Architectural Tour Routing Ledger */}
+        <div className="tour-ledger">
+          <div className="tour-ledger-left">
+            <h3>Next-Morning Selects</h3>
             <p>
-              Tour recaps have to move fast. Get 10 custom color-graded hero selects in your management inbox the morning after your show for instant social recap rollouts, with the full high-res performance gallery within 48 hours. Full commercial promotional buyout rights included.
+              Tour recaps move fast. Get 10 custom color-graded hero selects in your management inbox the morning after the show for immediate recap posts, followed by the full high-resolution gallery within 48 hours. Commercial promotional buyout rights included.
             </p>
           </div>
-          <div className="editorial-tour-actions">
-            <Link href="/services" className="hero-cta" style={{ background: 'var(--accent)', color: 'var(--bg-primary)', margin: 0 }}>
-              View Tour Packages ($650 – $900)
-            </Link>
-            <Link href="/contact" style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', textDecoration: 'underline', textUnderlineOffset: '4px' }}>
-              Check Date Availability →
-            </Link>
+          <div className="tour-ledger-right">
+            <div className="tour-ledger-specs">
+              
+              <div className="tour-spec-item">
+                <span className="tour-spec-val">48 Hrs</span>
+                <span className="tour-spec-key">Full Archive</span>
+              </div>
+              <div className="tour-spec-item">
+                <span className="tour-spec-val">$650–$900</span>
+                <span className="tour-spec-key">Per Tour Date</span>
+              </div>
+            </div>
+            <div className="tour-ledger-actions">
+              <Link href="/services" className="btn-primary">
+                View Tour Packages
+                <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+              <Link href="/contact" className="editorial-text-link">
+                Check Date Availability
+              </Link>
+            </div>
           </div>
         </div>
 
-        {/* Clean, Non-AI Understated Local SEO Statement */}
-        <div style={{ marginTop: '5rem', paddingTop: '2.5rem', borderTop: '1px solid var(--glass-border)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '2rem', color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: '1.7' }}>
-          <p style={{ maxWidth: '600px', margin: 0 }}>
-            Based between Los Angeles and San Diego, specializing in live concert coverage, tour stop packages, and creative band press portraiture across Southern California venues and festivals. Available worldwide for multi-city tour routing.
+        {/* Understated Studio Dispatch */}
+        <div className="studio-dispatch">
+          <p className="studio-dispatch-copy">
+            Based between Los Angeles and San Diego, covering live concerts, tour stops, and creative band press portraiture across Southern California venues and festivals. Available worldwide for multi-city tour routing.
           </p>
-          <p style={{ margin: 0 }}>
-            Inquiries: <a href="mailto:contact@benpowerphotography.com" style={{ color: 'var(--text-secondary)' }}>contact@benpowerphotography.com</a>
+          <p>
+            Direct inquiries:{' '}
+            <a href="mailto:contact@benpowerphotography.com" className="contact-link">
+              contact@benpowerphotography.com
+            </a>
           </p>
         </div>
       </section>
