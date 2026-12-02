@@ -1,5 +1,5 @@
 export const concerts = [
-  { name: 'Steve Lacy @ Gallagher Square', slug: 'steve-lacy-gallagher-square', cover: '/images/concerts/steve-lacy-gallagher-square/cover.webp', imgStyle: { objectPosition: 'center 44%' } },
+  { name: 'Steve Lacy @ Gallagher Square', slug: 'steve-lacy-gallagher-square', cover: '/images/concerts/steve-lacy-gallagher-square/9.webp', imgStyle: { objectPosition: 'center 44%' } },
   { name: 'glaive @ Observatory North Park', slug: 'glaive', cover: '/images/concerts/glaive/cover.webp' },
   { name: 'Tiffany Day @ Observatory North Park', slug: 'tiffany-day', cover: '/images/concerts/tiffany-day/cover.webp' },
   { name: 'Isabel LaRosa @ Pacific Electric', slug: 'isabel-larosa', cover: '/images/concerts/isabel-larosa/cover.webp', imgStyle: { objectPosition: 'center' } },
