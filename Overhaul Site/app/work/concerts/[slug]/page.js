@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import Link from 'next/link';
 import GalleryClient from '../../../components/GalleryClient';
+import { getGalleryEntry } from '../../../../lib/archiveData';
 import sharp from 'sharp';
 
 export async function generateStaticParams() {
@@ -18,16 +19,27 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const title = slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+  const entry = getGalleryEntry('concerts', slug);
+  const title = `${entry.name} | Concerts`;
+  const description = `Live concert photography from ${entry.name} by Los Angeles & San Diego photographer Ben Power.`;
+  const canonicalUrl = `https://www.benpowerphotography.com/work/concerts/${slug}`;
+
   return {
-    title: `${title} | Concerts | Ben Power Photography`,
+    title,
+    description,
+    alternates: { canonical: canonicalUrl },
+    openGraph: {
+      title: `${entry.name} | Ben Power Photography`,
+      description,
+      url: canonicalUrl,
+      images: entry.cover ? [{ url: entry.cover, alt: `${entry.name} live photography` }] : undefined,
+    },
   };
 }
 
 export default async function ConcertGallery({ params }) {
   const { slug } = await params;
-  
-  const title = slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+  const title = getGalleryEntry('concerts', slug).name;
 
   const dirPath = path.join(process.cwd(), 'public', 'images', 'concerts', slug);
   let imagesData = [];

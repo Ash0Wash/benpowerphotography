@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import Link from 'next/link';
 import GalleryClient from '../../../components/GalleryClient';
+import { getGalleryEntry } from '../../../../lib/archiveData';
 import sharp from 'sharp';
 
 export async function generateStaticParams() {
@@ -18,16 +19,27 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const title = slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+  const entry = getGalleryEntry('portraits', slug);
+  const title = `${entry.name} | Portraits`;
+  const description = `${entry.name} portrait photography session in Los Angeles & San Diego by Ben Power.`;
+  const canonicalUrl = `https://www.benpowerphotography.com/work/portraits/${slug}`;
+
   return {
-    title: `${title} | Portraits | Ben Power Photography`,
+    title,
+    description,
+    alternates: { canonical: canonicalUrl },
+    openGraph: {
+      title: `${entry.name} | Ben Power Photography`,
+      description,
+      url: canonicalUrl,
+      images: entry.cover ? [{ url: entry.cover, alt: `${entry.name} portrait session` }] : undefined,
+    },
   };
 }
 
 export default async function PortraitGallery({ params }) {
   const { slug } = await params;
-  
-  const title = slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+  const title = getGalleryEntry('portraits', slug).name;
 
   const dirPath = path.join(process.cwd(), 'public', 'images', 'portraits', slug);
   let imagesData = [];

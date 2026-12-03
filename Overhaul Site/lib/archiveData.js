@@ -1,5 +1,5 @@
 export const concerts = [
-  { name: 'Steve Lacy @ Gallagher Square', slug: 'steve-lacy-gallagher-square', cover: '/images/concerts/steve-lacy-gallagher-square/9.webp', imgStyle: { objectPosition: 'center 44%' } },
+  { name: 'Steve Lacy @ Gallagher Square', slug: 'steve-lacy', cover: '/images/concerts/steve-lacy/9.webp', imgStyle: { objectPosition: 'center 44%' } },
   { name: 'glaive @ Observatory North Park', slug: 'glaive', cover: '/images/concerts/glaive/cover.webp' },
   { name: 'Tiffany Day @ Observatory North Park', slug: 'tiffany-day', cover: '/images/concerts/tiffany-day/cover.webp' },
   { name: 'Isabel LaRosa @ Pacific Electric', slug: 'isabel-larosa', cover: '/images/concerts/isabel-larosa/cover.webp', imgStyle: { objectPosition: 'center' } },
@@ -35,3 +35,16 @@ export const portraits = [
   { name: 'Newbury Park Prom 2024', slug: 'prom', cover: '/images/portraits/prom/cover.jpg' },
   { name: 'Animals', slug: 'animals', cover: '/images/portraits/animals/cover.jpg' },
 ];
+
+export function getGalleryEntry(category, slug) {
+  const list = category === 'concerts' ? concerts : portraits;
+  const match = list.find((item) => item.slug === slug);
+  if (match) return match;
+
+  const fallbackTitle = slug
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+  const ext = category === 'concerts' ? 'webp' : 'jpg';
+  return { name: fallbackTitle, slug, cover: `/images/${category}/${slug}/cover.${ext}` };
+}

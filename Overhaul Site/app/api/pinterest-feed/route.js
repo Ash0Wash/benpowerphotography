@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { getGalleryEntry } from '../../../lib/archiveData';
 
 const SITE_URL = 'https://benpowerphotography.com';
 
@@ -82,10 +83,7 @@ export async function GET() {
           } catch (e) {}
         }
 
-        const artistTitle = slug
-          .split('-')
-          .map(w => w.charAt(0).toUpperCase() + w.slice(1))
-          .join(' ');
+        const artistTitle = getGalleryEntry(categorySlug, slug).name;
 
         const galleryUrl = `${SITE_URL}/work/${categorySlug}/${slug}`;
 
