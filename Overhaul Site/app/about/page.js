@@ -137,7 +137,7 @@ export default function About() {
           <div>
             <h2 style={{ fontSize: 'clamp(1.45rem, 2.5vw, 2rem)', marginBottom: '0.85rem' }}>Built for pit access, rehearsal rooms, and quick turnarounds</h2>
             <p className="about-detail" style={{ marginBottom: '1.5rem' }}>
-              Available for single-date Southern California tour stops, album press campaigns, studio portraits, and multi-city tour retainers with 8:00 AM next-morning select delivery.
+              Available for single date Southern California tour stops, album press campaigns, studio portraits, and multi-city tour retainers with next morning select delivery.
             </p>
             <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
               <Link href="/contact" className="btn-primary">
