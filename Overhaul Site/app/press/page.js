@@ -4,51 +4,37 @@ import PressClient from './PressClient';
 import sharp from 'sharp';
 
 export const metadata = {
-  title: 'Press & Media | Ben Power Photography',
+  title: 'Press & Media',
   description: 'Concert and portrait imagery for press and media usage.',
 };
 
-async function getAllImages(dirPath, basePath, imagePaths = []) {
-  if (!fs.existsSync(dirPath)) return imagePaths;
-  
-  const files = fs.readdirSync(dirPath);
-  
-  for (const file of files) {
-    const fullPath = path.join(dirPath, file);
-    const stat = fs.statSync(fullPath);
-    
-    if (stat.isDirectory()) {
-      await getAllImages(fullPath, basePath, imagePaths);
-    } else {
-      const ext = path.extname(file).toLowerCase();
-      if (['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif'].includes(ext)) {
-        // Convert to web path relative to public dir
-        const relativePath = path.relative(basePath, fullPath).replace(/\\/g, '/');
-        const src = `/${relativePath}`;
-        
-        try {
-          const metadata = await sharp(fullPath).metadata();
-          imagePaths.push({
-            src,
-            width: metadata.width || 800,
-            height: metadata.height || 1200
-          });
-        } catch (e) {
-          console.error('Error reading metadata for:', fullPath);
-          imagePaths.push({ src, width: 800, height: 1200 });
-        }
+const IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif']);
+
+function collectVisiblePaths(dirPath, publicDir, hiddenSet, out = []) {
+  if (!fs.existsSync(dirPath)) return out;
+
+  const entries = fs.readdirSync(dirPath, { withFileTypes: true });
+  for (const entry of entries) {
+    const fullPath = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      collectVisiblePaths(fullPath, publicDir, hiddenSet, out);
+    } else if (IMAGE_EXTS.has(path.extname(entry.name).toLowerCase())) {
+      const relativePath = path.relative(publicDir, fullPath).replace(/\\/g, '/');
+      const src = `/${relativePath}`;
+      if (!hiddenSet.has(src)) {
+        out.push({ fullPath, src });
       }
     }
   }
-  
-  return imagePaths;
+
+  return out;
 }
 
 export default async function PressPage() {
   const publicDir = path.join(process.cwd(), 'public');
   const concertsDir = path.join(publicDir, 'images', 'concerts');
   const portraitsDir = path.join(publicDir, 'images', 'portraits');
-  
+
   let hiddenImages = [];
   try {
     const hiddenListPath = path.join(process.cwd(), 'app', 'press', 'hidden-images.json');
@@ -58,6 +44,7 @@ export default async function PressPage() {
   } catch (err) {
     console.error('Error reading hidden-images.json:', err);
   }
+  const hiddenSet = new Set(hiddenImages);
 
   let imageOrder = [];
   try {
@@ -68,27 +55,36 @@ export default async function PressPage() {
   } catch (err) {
     console.error('Error reading image-order.json:', err);
   }
+  const orderMap = new Map(imageOrder.map((src, idx) => [src, idx]));
 
-  const concertImages = await getAllImages(concertsDir, publicDir);
-  const portraitImages = await getAllImages(portraitsDir, publicDir);
-  
-  // Combine and filter out hidden images
-  let allImages = [...concertImages, ...portraitImages].filter(img => !hiddenImages.includes(img.src));
-  
-  // Sort based on image-order.json
+  const visibleEntries = [
+    ...collectVisiblePaths(concertsDir, publicDir, hiddenSet),
+    ...collectVisiblePaths(portraitsDir, publicDir, hiddenSet),
+  ];
+
+  const allImages = await Promise.all(
+    visibleEntries.map(async ({ fullPath, src }) => {
+      try {
+        const meta = await sharp(fullPath).metadata();
+        return {
+          src,
+          width: meta.width || 800,
+          height: meta.height || 1200,
+        };
+      } catch {
+        return { src, width: 800, height: 1200 };
+      }
+    })
+  );
+
   allImages.sort((a, b) => {
-    const indexA = imageOrder.indexOf(a.src);
-    const indexB = imageOrder.indexOf(b.src);
-    
-    // If both are in the order list, sort by their index
-    if (indexA !== -1 && indexB !== -1) return indexA - indexB;
-    // If only A is in the list, A comes first
-    if (indexA !== -1) return -1;
-    // If only B is in the list, B comes first
-    if (indexB !== -1) return 1;
-    // If neither are in the list, keep original order (or fallback to src alphabetical)
+    const indexA = orderMap.get(a.src);
+    const indexB = orderMap.get(b.src);
+    if (indexA !== undefined && indexB !== undefined) return indexA - indexB;
+    if (indexA !== undefined) return -1;
+    if (indexB !== undefined) return 1;
     return a.src.localeCompare(b.src);
   });
-  
+
   return <PressClient initialImages={allImages} />;
 }

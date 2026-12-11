@@ -1,10 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+
+const emptySubscribe = () => () => {}
+const getLocalHostSnapshot = () => {
+  const host = window.location.hostname
+  return host === 'localhost' || host === '127.0.0.1' || host === '::1'
+}
 
 export default function WorkPanelsAdminPage() {
-  const [localReady, setLocalReady] = useState(false)
-  const [isLocalHost, setIsLocalHost] = useState(false)
+  const localHostStatus = useSyncExternalStore(emptySubscribe, getLocalHostSnapshot, () => null)
+  const localReady = localHostStatus !== null
+  const isLocalHost = Boolean(localHostStatus)
   const [panels, setPanels] = useState([])
   const [parentPanel, setParentPanel] = useState('')
   const [panelName, setPanelName] = useState('')
@@ -18,15 +25,6 @@ export default function WorkPanelsAdminPage() {
   const [deleteParentPanel, setDeleteParentPanel] = useState('')
   const [deletePanelSlug, setDeletePanelSlug] = useState('')
   const [isDeleting, setIsDeleting] = useState(false)
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-
-    const host = window.location.hostname
-    const isLocal = host === 'localhost' || host === '127.0.0.1' || host === '::1'
-    setIsLocalHost(isLocal)
-    setLocalReady(true)
-  }, [])
 
   useEffect(() => {
     if (!localReady || !isLocalHost) {
@@ -82,10 +80,13 @@ export default function WorkPanelsAdminPage() {
     () => childPanelsByParent[deleteParentPanel] ?? [],
     [childPanelsByParent, deleteParentPanel],
   )
-
-  useEffect(() => {
-    setDeletePanelSlug(deleteCandidates[0]?.slug ?? '')
-  }, [deleteCandidates])
+  const selectedDeleteSlug = useMemo(
+    () =>
+      deleteCandidates.some((panel) => panel.slug === deletePanelSlug)
+        ? deletePanelSlug
+        : (deleteCandidates[0]?.slug ?? ''),
+    [deleteCandidates, deletePanelSlug],
+  )
 
   const handleSubmit = async (event) => {
     event.preventDefault()
@@ -146,14 +147,14 @@ export default function WorkPanelsAdminPage() {
   const handleDelete = async (event) => {
     event.preventDefault()
 
-    if (!deleteParentPanel || !deletePanelSlug) {
+    if (!deleteParentPanel || !selectedDeleteSlug) {
       setIsError(true)
       setStatusMessage('Choose a parent panel and a panel to remove.')
       return
     }
 
     const confirmed = window.confirm(
-      `Remove panel "${deletePanelSlug}" from ${deleteParentPanel}? This deletes its files and slider entry.`,
+      `Remove panel "${selectedDeleteSlug}" from ${deleteParentPanel}? This deletes its files and slider entry.`,
     )
 
     if (!confirmed) {
@@ -172,7 +173,7 @@ export default function WorkPanelsAdminPage() {
         },
         body: JSON.stringify({
           parentPanel: deleteParentPanel,
-          panelSlug: deletePanelSlug,
+          panelSlug: selectedDeleteSlug,
         }),
       })
 
@@ -249,7 +250,7 @@ export default function WorkPanelsAdminPage() {
             id="parentPanel"
             value={parentPanel}
             onChange={(event) => setParentPanel(event.target.value)}
-            style={{ width: '100%', padding: '0.5rem', borderRadius: '4px', border: '1px solid #ccc' }}
+            style={{ width: '100%', padding: '0.5rem', borderRadius: '0px', border: '1px solid rgba(255,255,255,0.25)', background: '#0a0a0a', color: '#ffffff' }}
             disabled={isLoadingPanels || panels.length === 0}
             required
           >
@@ -272,7 +273,7 @@ export default function WorkPanelsAdminPage() {
             type="text"
             value={panelName}
             onChange={(event) => setPanelName(event.target.value)}
-            style={{ width: '100%', padding: '0.5rem', borderRadius: '4px', border: '1px solid #ccc' }}
+            style={{ width: '100%', padding: '0.5rem', borderRadius: '0px', border: '1px solid rgba(255,255,255,0.25)', background: '#0a0a0a', color: '#ffffff' }}
             placeholder="Example: Spring Backyard Show"
             required
           />
@@ -288,7 +289,7 @@ export default function WorkPanelsAdminPage() {
             multiple
             accept="image/*"
             onChange={(event) => setPhotos(event.target.files)}
-            style={{ width: '100%', padding: '0.5rem', borderRadius: '4px', border: '1px solid #ccc' }}
+            style={{ width: '100%', padding: '0.5rem', borderRadius: '0px', border: '1px solid rgba(255,255,255,0.25)', background: '#0a0a0a', color: '#ffffff' }}
             required
           />
           <p style={{ fontSize: '0.8rem', opacity: 0.7, marginTop: '0.5rem' }}>{fileCount} photo(s) selected</p>
@@ -299,10 +300,10 @@ export default function WorkPanelsAdminPage() {
           disabled={isSubmitting || isLoadingPanels || panels.length === 0}
           style={{
             padding: '0.75rem 1rem',
-            backgroundColor: 'black',
-            color: 'white',
+            backgroundColor: '#ffffff',
+            color: '#000000',
             border: 'none',
-            borderRadius: '4px',
+            borderRadius: '0px',
             cursor: isSubmitting ? 'not-allowed' : 'pointer',
             opacity: isSubmitting ? 0.6 : 1
           }}
@@ -327,8 +328,12 @@ export default function WorkPanelsAdminPage() {
             <select
               id="deleteParentPanel"
               value={deleteParentPanel}
-              onChange={(event) => setDeleteParentPanel(event.target.value)}
-              style={{ width: '100%', padding: '0.5rem', borderRadius: '4px', border: '1px solid #ccc' }}
+              onChange={(event) => {
+                const nextParent = event.target.value
+                setDeleteParentPanel(nextParent)
+                setDeletePanelSlug(childPanelsByParent[nextParent]?.[0]?.slug ?? '')
+              }}
+              style={{ width: '100%', padding: '0.5rem', borderRadius: '0px', border: '1px solid rgba(255,255,255,0.25)', background: '#0a0a0a', color: '#ffffff' }}
               disabled={isLoadingPanels || panels.length === 0 || isDeleting}
               required
             >
@@ -348,9 +353,9 @@ export default function WorkPanelsAdminPage() {
             </label>
             <select
               id="deletePanelSlug"
-              value={deletePanelSlug}
+              value={selectedDeleteSlug}
               onChange={(event) => setDeletePanelSlug(event.target.value)}
-              style={{ width: '100%', padding: '0.5rem', borderRadius: '4px', border: '1px solid #ccc' }}
+              style={{ width: '100%', padding: '0.5rem', borderRadius: '0px', border: '1px solid rgba(255,255,255,0.25)', background: '#0a0a0a', color: '#ffffff' }}
               disabled={isLoadingPanels || deleteCandidates.length === 0 || isDeleting}
               required
             >

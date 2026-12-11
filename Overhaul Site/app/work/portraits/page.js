@@ -3,46 +3,43 @@ import ProtectedImage from '../../components/ProtectedImage';
 import { portraits } from '../../../lib/archiveData';
 
 export const metadata = {
-  title: 'LA & San Diego Portrait & Event Photographer | Ben Power',
-  description: 'Creative and stylized portrait photography sessions and event coverage in Los Angeles and San Diego by Ben Power.'
+  title: 'Portraits',
+  description:
+    'Portrait and editorial photography by Ben Power in Los Angeles and San Diego.',
 };
 
 export { portraits };
 
+const UPPER_FRAMED_SLUGS = new Set(['kawai', 'animals']);
+
 export default function Portraits() {
   return (
-    <div className="container">
-      <div className="section-header">
-        <div className="breadcrumb">
-          <Link href="/work">Work</Link> <span className="breadcrumb-separator">/</span> <span>Portraits</span>
-        </div>
-        <h1>Portraits & Events</h1>
-      </div>
-      <div className="sub-gallery-grid">
-        {portraits.map((p) => (
-          <Link href={`/work/portraits/${p.slug}`} className="sub-gallery-card" key={p.slug}>
-            <div className="sub-gallery-card-image">
-              <ProtectedImage
-                src={p.cover}
-                alt={`LA Portrait Photographer - ${p.name}`}
-                fill
-                sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw"
-              />
-            </div>
-            <div className="sub-gallery-card-info">
-              <h3 className="sub-gallery-card-title">{p.name}</h3>
-            </div>
-          </Link>
-        ))}
-      </div>
+    <div className="container gallery-wall">
+      <div className="tile-grid-3">
+        {portraits.map((p, idx) => {
+          const imgStyle =
+            p.imgStyle ||
+            (UPPER_FRAMED_SLUGS.has(p.slug) ? { objectPosition: 'center 22%' } : undefined);
 
-      <div className="gallery-endnote">
-        <p>
-          Artist press shoots, stylized portraits, and event documentation across Los Angeles and San Diego. On location or in the studio so each session feels specific to the person in front of the camera.
-        </p>
-        <Link href="/contact?service=press-epk" className="editorial-text-link">
-          Book a Portrait Session →
-        </Link>
+          return (
+            <Link href={`/work/portraits/${p.slug}`} className="tile-card tile-card--portrait" key={p.slug}>
+              <div className="tile-card-image">
+                <ProtectedImage
+                  src={p.cover}
+                  alt={p.name}
+                  fill
+                  priority={idx < 6}
+                  quality={80}
+                  sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"
+                  imgStyle={imgStyle}
+                />
+              </div>
+              <div className="tile-card-overlay">
+                <span className="tile-card-title">{p.name}</span>
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </div>
   );

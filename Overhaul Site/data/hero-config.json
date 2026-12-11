@@ -77,7 +77,7 @@
     "src": "/images/hero/hero-ken-carson-1.webp",
     "objectPosition": "center 35%",
     "category": "Concert",
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "ken-carson-master-2",
@@ -157,7 +157,7 @@
     "src": "/images/hero/hero-yena.webp",
     "objectPosition": "center 40%",
     "category": "Concert",
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "yena-stage-2",
@@ -189,7 +189,7 @@
     "src": "/images/hero/thumb-brooke.webp",
     "objectPosition": "center",
     "category": "Portrait",
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "kawai-cover",
@@ -205,7 +205,7 @@
     "src": "/images/hero/thumb-kawai-01.webp",
     "objectPosition": "center",
     "category": "Portrait",
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "kawai-13",
@@ -213,7 +213,7 @@
     "src": "/images/hero/thumb-kawai-13.webp",
     "objectPosition": "center 27%",
     "category": "Portrait",
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "kawai-19",
@@ -285,7 +285,7 @@
     "src": "/images/hero/thumb-xambassadors.webp",
     "objectPosition": "center",
     "category": "Concert",
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "panchiko-thumb",
@@ -293,7 +293,7 @@
     "src": "/images/hero/thumb-panchiko.webp",
     "objectPosition": "center",
     "category": "Concert",
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "snowstrippers-thumb",
@@ -301,7 +301,7 @@
     "src": "/images/hero/thumb-snowstrippers.webp",
     "objectPosition": "center",
     "category": "Concert",
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "party-thumb",
@@ -309,7 +309,7 @@
     "src": "/images/hero/thumb-party.webp",
     "objectPosition": "center",
     "category": "Concert",
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "aron-thumb",

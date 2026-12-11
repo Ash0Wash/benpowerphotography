@@ -9,8 +9,8 @@ export async function generateStaticParams() {
   const dirPath = path.join(process.cwd(), 'public', 'images', 'portraits');
   try {
     const folders = fs.readdirSync(dirPath, { withFileTypes: true })
-      .filter(dirent => dirent.isDirectory())
-      .map(dirent => dirent.name);
+      .filter((dirent) => dirent.isDirectory())
+      .map((dirent) => dirent.name);
     return folders.map((slug) => ({ slug }));
   } catch (e) {
     return [];
@@ -20,7 +20,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const entry = getGalleryEntry('portraits', slug);
-  const title = `${entry.name} | Portraits`;
+  const title = `${entry.name} | Portrait`;
   const description = `${entry.name} portrait photography session in Los Angeles & San Diego by Ben Power.`;
   const canonicalUrl = `https://www.benpowerphotography.com/work/portraits/${slug}`;
 
@@ -45,10 +45,10 @@ export default async function PortraitGallery({ params }) {
   let imagesData = [];
   try {
     const files = fs.readdirSync(dirPath);
-    let imageFiles = files
-      .filter(file => file.match(/\.(jpg|jpeg|png|webp|avif)$/i) && file !== 'cover.jpg' && file !== 'cover.webp');
+    let imageFiles = files.filter(
+      (file) => file.match(/\.(jpg|jpeg|png|webp|avif)$/i) && file !== 'cover.jpg' && file !== 'cover.webp'
+    );
 
-    // Read custom image order if it exists
     const orderFilePath = path.join(dirPath, 'image-order.json');
     let imageOrder = [];
     if (fs.existsSync(orderFilePath)) {
@@ -60,7 +60,7 @@ export default async function PortraitGallery({ params }) {
     }
 
     if (imageOrder && imageOrder.length > 0) {
-      const orderBaseNames = imageOrder.map(item => path.basename(item));
+      const orderBaseNames = imageOrder.map((item) => path.basename(item));
       imageFiles.sort((a, b) => {
         const indexA = orderBaseNames.indexOf(path.basename(a));
         const indexB = orderBaseNames.indexOf(path.basename(b));
@@ -72,29 +72,29 @@ export default async function PortraitGallery({ params }) {
     } else {
       imageFiles.sort(new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }).compare);
     }
-      
-    imagesData = await Promise.all(imageFiles.map(async (file) => {
-      const filePath = path.join(dirPath, file);
-      const metadata = await sharp(filePath).metadata();
-      return {
-        src: file,
-        width: metadata.width || 800,
-        height: metadata.height || 1200
-      };
-    }));
+
+    imagesData = await Promise.all(
+      imageFiles.map(async (file) => {
+        const filePath = path.join(dirPath, file);
+        const metadata = await sharp(filePath).metadata();
+        return {
+          src: file,
+          width: metadata.width || 800,
+          height: metadata.height || 1200,
+        };
+      })
+    );
   } catch (e) {
     console.error('Directory not found or sharp error:', dirPath);
   }
 
   return (
     <div className="container">
-      <div className="section-header">
-        <div className="breadcrumb">
-          <Link href="/work">Work</Link> <span className="breadcrumb-separator">/</span> 
-          <Link href="/work/portraits">Portraits</Link> <span className="breadcrumb-separator">/</span> 
-          <span>{title}</span>
-        </div>
-        <h1>{title}</h1>
+      <div className="gallery-detail-bar">
+        <Link href="/work/portraits" className="gallery-detail-back">
+          ← Portrait
+        </Link>
+        <h1 className="gallery-detail-title">{title}</h1>
       </div>
       <GalleryClient images={imagesData} folderPath={`/images/portraits/${slug}`} title={title} />
     </div>

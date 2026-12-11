@@ -1,14 +1,45 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 
-export default function ProtectedImage({ src, alt, fill, width, height, className, style, imgStyle, sizes, priority, quality, unoptimized }) {
+export default function ProtectedImage({
+  src,
+  alt,
+  fill,
+  width,
+  height,
+  className,
+  style,
+  imgStyle,
+  sizes,
+  priority,
+  loading,
+  quality,
+  unoptimized,
+  onLoad,
+}) {
+  const imgRef = useRef(null);
+  const onLoadRef = useRef(onLoad);
+
+  useEffect(() => {
+    onLoadRef.current = onLoad;
+  });
+
+  useEffect(() => {
+    if (!unoptimized) return;
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      onLoadRef.current?.({ currentTarget: img });
+    }
+  }, [src, unoptimized]);
+
   const handleContextMenu = (e) => {
     e.preventDefault();
   };
 
   return (
-    <div 
+    <div
       className={`protected-image-wrapper ${className || ''}`}
       onContextMenu={handleContextMenu}
       style={{
@@ -20,16 +51,21 @@ export default function ProtectedImage({ src, alt, fill, width, height, classNam
       }}
     >
       {unoptimized ? (
+        // eslint-disable-next-line @next/next/no-img-element
         <img
+          ref={imgRef}
           src={src}
           alt={alt}
           draggable={false}
-          loading={priority ? "eager" : "lazy"}
+          loading={loading || (priority ? 'eager' : 'lazy')}
+          decoding={priority ? 'sync' : 'async'}
+          fetchPriority={priority ? 'high' : undefined}
+          onLoad={onLoad}
           style={{
             pointerEvents: 'none',
             userSelect: 'none',
             objectFit: 'cover',
-            width: fill ? '100%' : '100%',
+            width: '100%',
             height: fill ? '100%' : 'auto',
             ...imgStyle,
           }}
@@ -43,9 +79,11 @@ export default function ProtectedImage({ src, alt, fill, width, height, classNam
           height={height}
           sizes={sizes}
           priority={priority}
+          loading={priority ? undefined : loading}
           quality={quality || 85}
           unoptimized={false}
           draggable={false}
+          onLoad={onLoad}
           style={{
             pointerEvents: 'none',
             userSelect: 'none',
@@ -54,14 +92,14 @@ export default function ProtectedImage({ src, alt, fill, width, height, classNam
           }}
         />
       )}
-      <div 
-        className="protected-overlay" 
+      <div
+        className="protected-overlay"
         style={{
           position: 'absolute',
           inset: 0,
           zIndex: 10,
           background: 'transparent',
-          pointerEvents: 'auto'
+          pointerEvents: 'auto',
         }}
       />
     </div>

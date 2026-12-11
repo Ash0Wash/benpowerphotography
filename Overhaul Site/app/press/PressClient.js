@@ -10,9 +10,7 @@ export default function PressClient({ initialImages }) {
   const [dragMode, setDragMode] = useState('row');
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
-  
-  // A simple password or just local env check is done on the server,
-  // but to avoid accidental clicks we can prompt the user to confirm.
+
   const handleDelete = async (imagePath) => {
     if (window.confirm('Are you sure you want to remove this image from the press page? It will not be deleted from disk.')) {
       try {
@@ -23,11 +21,11 @@ export default function PressClient({ initialImages }) {
           },
           body: JSON.stringify({ imagePath }),
         });
-        
+
         const data = await response.json();
-        
+
         if (data.success) {
-          setImages(images.filter(img => img.src !== imagePath));
+          setImages(images.filter((img) => img.src !== imagePath));
           toast.success('Removed image from press view');
         } else {
           toast.error('Failed to remove image: ' + data.error);
@@ -42,7 +40,7 @@ export default function PressClient({ initialImages }) {
     if (process.env.NODE_ENV === 'development') {
       handleDelete(imgSrc);
     } else {
-      const index = images.findIndex(img => img.src === imgSrc);
+      const index = images.findIndex((img) => img.src === imgSrc);
       if (index !== -1) {
         setLightboxIndex(index);
         setLightboxOpen(true);
@@ -50,10 +48,9 @@ export default function PressClient({ initialImages }) {
     }
   };
 
-  // Pre-calculate rows based on simulated dense packing (target 4 columns per row)
   const COLUMNS_PER_ROW = 4;
   const rows = [];
-  images.forEach(img => {
+  images.forEach((img) => {
     const span = img.width > img.height ? 2 : 1;
     let placed = false;
     for (let i = 0; i < rows.length; i++) {
@@ -68,7 +65,7 @@ export default function PressClient({ initialImages }) {
       rows.push({
         id: img.src,
         items: [img],
-        capacity: COLUMNS_PER_ROW - span
+        capacity: COLUMNS_PER_ROW - span,
       });
     }
   });
@@ -77,12 +74,12 @@ export default function PressClient({ initialImages }) {
     e.preventDefault();
     e.stopPropagation();
     if (process.env.NODE_ENV !== 'development') return;
-    
+
     const data = e.dataTransfer.getData('text/plain');
     if (!data) return;
 
     const [sourceType, sourceValue] = data.split(':');
-    
+
     if (sourceType !== targetType) return;
     if (sourceValue === targetValue.toString()) return;
 
@@ -91,17 +88,17 @@ export default function PressClient({ initialImages }) {
     if (sourceType === 'row') {
       const sourceRowIndex = parseInt(sourceValue, 10);
       const targetRowIndex = parseInt(targetValue, 10);
-      
+
       const newRows = [...rows];
       const [draggedRow] = newRows.splice(sourceRowIndex, 1);
       newRows.splice(targetRowIndex, 0, draggedRow);
-      
-      newImages = newRows.flatMap(row => row.items);
+
+      newImages = newRows.flatMap((row) => row.items);
     } else if (sourceType === 'img') {
-      const sourceIndex = images.findIndex(img => img.src === sourceValue);
-      const targetIndex = images.findIndex(img => img.src === targetValue);
+      const sourceIndex = images.findIndex((img) => img.src === sourceValue);
+      const targetIndex = images.findIndex((img) => img.src === targetValue);
       if (sourceIndex === -1 || targetIndex === -1) return;
-      
+
       const [draggedItem] = newImages.splice(sourceIndex, 1);
       newImages.splice(targetIndex, 0, draggedItem);
     }
@@ -112,7 +109,7 @@ export default function PressClient({ initialImages }) {
       await fetch('/api/reorder-images', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ imageOrder: newImages.map(img => img.src) })
+        body: JSON.stringify({ imageOrder: newImages.map((img) => img.src) }),
       });
     } catch (err) {
       console.error('Error saving order', err);
@@ -120,58 +117,75 @@ export default function PressClient({ initialImages }) {
   };
 
   return (
-    <div className="container" style={{ maxWidth: '1600px' }}>
-      <div className="section-header" style={{ textAlign: 'center', margin: '1.5rem 0' }}>
-        <h1 style={{ fontSize: '2rem' }}>Press & Media</h1>
-        <p style={{ color: 'var(--text-secondary, #666)', marginTop: '0.5rem' }}>
-          Select imagery from concerts and portraits. 
-          {process.env.NODE_ENV === 'development' && (
-             <span style={{ display: 'block', color: 'red', marginTop: '0.5rem', fontWeight: 'bold' }}>
-               DEV MODE: Drag images or rows to reorder, or click an image to remove it from this grid.
-             </span>
-          )}
-        </p>
-        {process.env.NODE_ENV === 'development' && (
-          <div style={{ display: 'flex', justifyContent: 'center', marginTop: '1.5rem' }}>
-            <div style={{ background: 'var(--bg-secondary, #1a1a1a)', padding: '4px', borderRadius: '8px', display: 'flex', gap: '4px', border: '1px solid var(--border-color, #333)' }}>
-              <button 
-                onClick={() => setDragMode('individual')}
-                style={{ padding: '8px 16px', background: dragMode === 'individual' ? '#333' : 'transparent', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: dragMode === 'individual' ? 'bold' : 'normal' }}
-              >
-                Individual Drag
-              </button>
-              <button 
-                onClick={() => setDragMode('row')}
-                style={{ padding: '8px 16px', background: dragMode === 'row' ? '#333' : 'transparent', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: dragMode === 'row' ? 'bold' : 'normal' }}
-              >
-                Row Drag
-              </button>
-            </div>
+    <div className="container gallery-wall">
+      {process.env.NODE_ENV === 'development' && (
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '1rem',
+            paddingBlock: '0.5rem 1rem',
+          }}
+        >
+          <span style={{ fontSize: '0.72rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+            Dev: drag to reorder, click to hide
+          </span>
+          <div style={{ display: 'flex', gap: '4px' }}>
+            <button
+              type="button"
+              onClick={() => setDragMode('individual')}
+              style={{
+                padding: '6px 12px',
+                background: dragMode === 'individual' ? '#ffffff' : '#000000',
+                color: dragMode === 'individual' ? '#000000' : '#ffffff',
+                border: '1px solid rgba(255,255,255,0.25)',
+                fontSize: '0.72rem',
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+              }}
+            >
+              Individual
+            </button>
+            <button
+              type="button"
+              onClick={() => setDragMode('row')}
+              style={{
+                padding: '6px 12px',
+                background: dragMode === 'row' ? '#ffffff' : '#000000',
+                color: dragMode === 'row' ? '#000000' : '#ffffff',
+                border: '1px solid rgba(255,255,255,0.25)',
+                fontSize: '0.72rem',
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+              }}
+            >
+              Row
+            </button>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       <style jsx>{`
         .press-row-container {
           display: flex;
           align-items: stretch;
-          margin-bottom: 1.5rem;
-          gap: 1.5rem;
+          margin-bottom: 4px;
+          gap: 4px;
         }
         .press-drag-handle {
           display: flex;
           align-items: center;
           justify-content: center;
-          width: 40px;
+          width: 32px;
           cursor: grab;
-          background: rgba(255, 255, 255, 0.03);
-          border-radius: 4px;
-          transition: background 0.2s;
-          color: rgba(255, 255, 255, 0.2);
+          background: rgba(255, 255, 255, 0.04);
+          color: rgba(255, 255, 255, 0.3);
         }
         .press-drag-handle:hover {
-          background: rgba(255, 255, 255, 0.1);
-          color: rgba(255, 255, 255, 0.8);
+          background: rgba(255, 255, 255, 0.12);
+          color: #ffffff;
         }
         .press-drag-handle:active {
           cursor: grabbing;
@@ -179,7 +193,7 @@ export default function PressClient({ initialImages }) {
         .press-grid {
           display: grid;
           grid-template-columns: repeat(4, 1fr);
-          gap: 1.5rem;
+          gap: 4px;
           grid-auto-flow: dense;
           flex-grow: 1;
         }
@@ -207,9 +221,9 @@ export default function PressClient({ initialImages }) {
         }
       `}</style>
 
-      <div style={{ marginBottom: '6rem' }}>
+      <div>
         {rows.map((row, rowIndex) => (
-          <div 
+          <div
             key={row.id}
             className="press-row-container"
             onDragOver={(e) => {
@@ -220,7 +234,7 @@ export default function PressClient({ initialImages }) {
             }}
           >
             {process.env.NODE_ENV === 'development' && dragMode === 'row' && (
-              <div 
+              <div
                 className="press-drag-handle"
                 draggable
                 onDragStart={(e) => {
@@ -231,16 +245,19 @@ export default function PressClient({ initialImages }) {
                 ⋮⋮
               </div>
             )}
-            
+
             <div className="press-grid">
               {row.items.map((img) => {
                 const isHorizontal = img.width > img.height;
                 const aspectRatio = img.width && img.height ? `${img.width} / ${img.height}` : 'auto';
-                
+                const isLightboxActive =
+                  lightboxOpen && images[lightboxIndex]?.src === img.src;
+
                 return (
-                  <div 
-                    key={img.src} 
-                    className={isHorizontal ? 'press-item-horizontal' : 'press-item-vertical'}
+                  <div
+                    key={img.src}
+                    data-lightbox-src={img.src}
+                    className={`${isHorizontal ? 'press-item-horizontal' : 'press-item-vertical'}${isLightboxActive ? ' press-item--lightbox-active' : ''}`}
                     onClick={() => handleImageClick(img.src)}
                     draggable={process.env.NODE_ENV === 'development' && dragMode === 'individual'}
                     onDragStart={(e) => {
@@ -257,31 +274,25 @@ export default function PressClient({ initialImages }) {
                     onDrop={(e) => {
                       if (dragMode === 'individual') handleDrop(e, 'img', img.src);
                     }}
-                    style={{ 
-                      position: 'relative', 
-                      aspectRatio, 
-                      cursor: process.env.NODE_ENV === 'development' ? (dragMode === 'individual' ? 'grab' : 'pointer') : 'default',
+                    style={{
+                      position: 'relative',
+                      aspectRatio,
+                      cursor: process.env.NODE_ENV === 'development' ? (dragMode === 'individual' ? 'grab' : 'pointer') : 'pointer',
                       overflow: 'hidden',
-                      borderRadius: '4px',
-                      transition: 'opacity 0.2s',
-                      backgroundColor: 'var(--bg-secondary, #111)',
+                      backgroundColor: isLightboxActive ? 'transparent' : 'var(--bg-card)',
                       width: '100%',
-                      height: '100%'
-                    }}
-                    onMouseOver={(e) => {
-                      if (process.env.NODE_ENV === 'development') e.currentTarget.style.opacity = '0.7';
-                    }}
-                    onMouseOut={(e) => {
-                      if (process.env.NODE_ENV === 'development') e.currentTarget.style.opacity = '1';
+                      height: '100%',
                     }}
                     title={process.env.NODE_ENV === 'development' ? (dragMode === 'individual' ? 'Drag to reorder, click to remove' : 'Click to remove from grid') : ''}
                   >
-                    <ProtectedImage 
-                      src={img.src} 
-                      alt="Press Image" 
-                      fill 
-                      sizes={isHorizontal ? "(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 50vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"}
-                      imgStyle={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover' }} 
+                    <ProtectedImage
+                      src={img.src}
+                      alt="Press Image"
+                      fill
+                      priority={rowIndex < 2}
+                      quality={80}
+                      sizes={isHorizontal ? '(max-width: 640px) 100vw, 50vw' : '(max-width: 640px) 100vw, 25vw'}
+                      imgStyle={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover' }}
                     />
                   </div>
                 );
@@ -290,37 +301,15 @@ export default function PressClient({ initialImages }) {
           </div>
         ))}
       </div>
+
       {images.length === 0 && (
-        <div style={{ textAlign: 'center', padding: '4rem', color: '#666' }}>
+        <div style={{ textAlign: 'center', padding: '4rem', color: 'var(--text-muted)' }}>
           No images found.
         </div>
       )}
-      
-      {/* Contact Section */}
-      <div style={{
-        padding: '4rem 2rem',
-        background: 'var(--bg-secondary, #1a1a1a)',
-        borderRadius: '8px',
-        textAlign: 'center',
-        marginBottom: '4rem',
-        border: '1px solid var(--border-color, #333)'
-      }}>
-        <h2 style={{ marginBottom: '1rem', fontSize: '1.5rem' }}>Contact</h2>
-        <p style={{ color: 'var(--text-secondary, #aaa)', marginBottom: '0.5rem' }}>For press inquiries, booking, and image licensing:</p>
-        <p style={{ fontSize: '1.25rem', fontWeight: 'bold' }}>Ben Power</p>
-        <a href="mailto:ben@benpowerphotography.com" style={{ 
-          color: 'inherit', 
-          textDecoration: 'underline', 
-          textUnderlineOffset: '4px',
-          display: 'inline-block',
-          marginTop: '0.5rem'
-        }}>
-          ben@benpowerphotography.com
-        </a>
-      </div>
 
-      <Lightbox 
-        images={images.map(img => ({ src: img.src, alt: 'Press Image' }))}
+      <Lightbox
+        images={images.map((img) => ({ src: img.src, alt: 'Press Image' }))}
         currentIndex={lightboxIndex}
         isOpen={lightboxOpen}
         onClose={() => setLightboxOpen(false)}

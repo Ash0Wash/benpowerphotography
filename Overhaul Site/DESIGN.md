@@ -1,27 +1,25 @@
-# Ben Power Photography — Visual Design System (`DESIGN.md`)
+# Ben Power Photography — Minimal Portfolio Design System (`DESIGN.md`)
 
-A high-contrast, darkroom-inspired editorial portfolio and booking system. Designed around restraint, physical print hierarchy, and real concert photography.
+An ultra-minimal, monochrome photography portfolio. Pure `#000000` canvas, `#ffffff` ink, sharp `0px` frames, and thin `4px` gutters so the photography carries the entire site without marketing copy, gold accents, or template UI clutter.
 
-## Color Roles (Strict)
-- Canvas (`--bg-primary`): `#0a0a0a`
-- Elevated Surface (`--bg-secondary`): `#121110`
-- Card / Frame Backing (`--bg-card`): `#161513`
-- Primary Ink (`--text-primary`): `#f5f0eb`
-- Secondary Ink (`--text-secondary`): `#b8b1a9`
-- Muted / Spec Ink (`--text-muted`): `#8d867e` (readable >= 4.5:1 on `#0a0a0a`)
-- Accent (`--accent`): `#c9a96e` (antique brass gold), hover `#d6b87f`
-- Hairline Rule (`--border-subtle`): `rgba(245, 240, 235, 0.11)`
-- Gold Accent Rule (`--border-accent`): `rgba(201, 169, 110, 0.34)`
+## Color Roles
+- Canvas (`--bg-primary`): `#000000`
+- Elevated Surface (`--bg-secondary`): `#0a0a0a`
+- Card / Frame Backing (`--bg-card`): `#080808`
+- Primary Ink (`--text-primary`): `#ffffff`
+- Secondary Ink (`--text-secondary`): `#b5b5b5`
+- Muted Ink (`--text-muted`): `#7a7a7a`
+- Accent (`--accent`): `#ffffff`
+- Hairline Rule (`--border-subtle`): `rgba(255, 255, 255, 0.14)`
+- Strong Rule (`--border-strong`): `rgba(255, 255, 255, 0.3)`
 
-## Banned Patterns (Anti-Slop Rules)
-1. **No purple/indigo gradients, neon outer glows, or ambient mesh blobs.**
-2. **No glassmorphism slabs** on content sections; navigation bars remain nearly solid (`rgba(10, 10, 10, 0.94)`) so scrolled copy never bleeds through typography.
-3. **No pill-button spam (`border-radius: 9999px`)**; buttons and cards use sharp architectural geometry (`0px` on photography frames, `2px` on UI controls) anchored by `1px` structural hairline rules.
-4. **No repetitive formulaic eyebrows** (e.g., little brass lines + uppercase tracked micro-labels placed mechanically above every headline). Let the actual headings and photography lead directly.
-5. **No card-in-card nesting** or bordered grey boxes where open editorial typography and clean horizontal rules work better.
-6. **Consistent horizontal alignment spine**: Every section below the navbar shares `--container-max` (`1400px`) and identical inline container padding (`clamp(1.25rem, 4vw, 3rem)`).
+## Core Principles
+1. **Zero AI marketing bloat**: No editorial credibility bars, stat counters, multi-paragraph SEO blocks, gold accents, pill buttons, or rounded card stacks.
+2. **Splash entrance (`/`)**: Full-viewport randomized photo crossfade (from `data/hero-config.json`), hidden header/footer, centered title + 1-line descriptor + `enter` link into `/work/concerts`.
+3. **Stripped header**: Sticky `#000000` header (`63px` high, no bottom border) with bold uppercase wordmark `BEN POWER` and 4 uppercase links: `LIVE`, `PORTRAIT`, `ABOUT`, `CONTACT`.
+4. **Pure photo grids**: `4px` black gutters, `0px` border radius, zero text at rest on gallery cards, centered uppercase title on hover.
+5. **Unlinked directories**: `/services` (minimal monochrome rate sheet) and `/press` exist as standalone shareable URLs outside main navigation.
 
-## Typography (Self-Hosted via `@fontsource`)
-- Display / Editorial Headings: `'Playfair Display'` (serif, tight negative tracking `-0.02em`)
-- Body / Interface: `'Plus Jakarta Sans'` (clean geometric sans, replacing default `Inter`)
-- Metadata / Rates / Indices: `'IBM Plex Mono'` (`font-variant-numeric: tabular-nums`)
+## Typography
+- Primary / Interface / Headings: `'DM Sans'` (self-hosted via `@fontsource/dm-sans`)
+- Monospace (Admin / Utility / Rates): `'IBM Plex Mono'`

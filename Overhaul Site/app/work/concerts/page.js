@@ -2,48 +2,51 @@ import Link from 'next/link';
 import ProtectedImage from '../../components/ProtectedImage';
 import { concerts } from '../../../lib/archiveData';
 
-export const metadata = { 
-  title: 'Los Angeles Concert Photographer | Live Music Portfolio | Ben Power',
-  description: 'Explore live music and concert photography by Ben Power. Serving musicians, publicists, and management in Los Angeles and San Diego.' 
+export const metadata = {
+  title: 'Live',
+  description:
+    'Live concert photography by Ben Power in Los Angeles and San Diego.',
 };
 
 export { concerts };
 
+const PORTRAIT_COVER_SLUGS = new Set([
+  'glaive',
+  'isabel-larosa',
+  'malcolm',
+  'panchiko',
+  'turnover',
+  'underscores',
+]);
+
 export default function Concerts() {
   return (
-    <div className="container">
-      <div className="section-header">
-        <div className="breadcrumb">
-          <Link href="/work">Work</Link> <span className="breadcrumb-separator">/</span> <span>Concerts</span>
-        </div>
-        <h1>Concerts</h1>
-      </div>
-      <div className="sub-gallery-grid">
-        {concerts.map((c) => (
-          <Link href={`/work/concerts/${c.slug}`} className="sub-gallery-card" key={c.slug}>
-            <div className="sub-gallery-card-image">
-               <ProtectedImage
-                 src={c.cover}
-                 alt={`Los Angeles Concert Photography - ${c.name}`}
-                 fill
-                 sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw"
-                 imgStyle={c.imgStyle}
-               />
-            </div>
-            <div className="sub-gallery-card-info">
-              <h3 className="sub-gallery-card-title">{c.name}</h3>
-            </div>
-          </Link>
-        ))}
-      </div>
+    <div className="container gallery-wall">
+      <div className="tile-grid-3">
+        {concerts.map((c, idx) => {
+          const imgStyle =
+            c.imgStyle ||
+            (PORTRAIT_COVER_SLUGS.has(c.slug) ? { objectPosition: 'center 25%' } : undefined);
 
-      <div className="gallery-endnote">
-        <p>
-          Covering intimate underground rooms in Los Angeles and full festival stages across Southern California—working directly with artists, tour managers, and publicists to deliver live sets that hold onto the energy in the room.
-        </p>
-        <Link href="/services" className="editorial-text-link">
-          Tour Packages &amp; Rates →
-        </Link>
+          return (
+            <Link href={`/work/concerts/${c.slug}`} className="tile-card" key={c.slug}>
+              <div className="tile-card-image">
+                <ProtectedImage
+                  src={c.cover}
+                  alt={c.name}
+                  fill
+                  priority={idx < 6}
+                  quality={80}
+                  sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"
+                  imgStyle={imgStyle}
+                />
+              </div>
+              <div className="tile-card-overlay">
+                <span className="tile-card-title">{c.name}</span>
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </div>
   );
