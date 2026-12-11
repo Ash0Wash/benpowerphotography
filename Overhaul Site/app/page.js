@@ -97,7 +97,7 @@ export default function Home() {
             <p className="splash-subtitle">Los Angeles &amp; San Diego — Live, Portrait, Street</p>
           </div>
           <Link href="/work/concerts" className="splash-enter">
-            <span>enter</span>
+            <span>take a peek</span>
             <span aria-hidden="true">→</span>
           </Link>
         </div>

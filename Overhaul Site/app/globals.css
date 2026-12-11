@@ -29,6 +29,7 @@
 
   /* Typography */
   --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Syne', 'DM Sans', system-ui, -apple-system, sans-serif;
   --font-playfair: 'DM Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
   --font-inter: var(--font-sans);
@@ -221,10 +222,10 @@ button {
 }
 
 .nav-logo {
-  font-family: var(--font-sans);
-  font-size: clamp(1.15rem, 2vw, 1.45rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.75vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: #ffffff;
   white-space: nowrap;
@@ -363,10 +364,11 @@ button {
 }
 
 .splash-title {
-  font-size: clamp(2.35rem, 5.2vw, 3.85rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4.5vw, 3.35rem);
   font-weight: 800;
-  line-height: 0.96;
-  letter-spacing: -0.02em;
+  line-height: 0.98;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   color: #ffffff;
 }

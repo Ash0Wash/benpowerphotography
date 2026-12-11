@@ -340,7 +340,7 @@ export async function POST(request) {
 
       // First image gets named cover.webp, others 1.webp, 2.webp etc
       const outputName = index === 0 ? 'cover.webp' : `${index}.webp`
-      const outputPath = path.join(targetImageDir, outputName)
+      const outputPath = path.join(/* turbopackIgnore: true */ targetImageDir, outputName)
 
       const buffer = Buffer.from(await file.arrayBuffer())
       const optimizedImage = await optimizeImage(buffer)

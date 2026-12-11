@@ -4,6 +4,8 @@ import '@fontsource/dm-sans/latin-600.css';
 import '@fontsource/dm-sans/latin-700.css';
 import '@fontsource/dm-sans/latin-700-italic.css';
 import '@fontsource/dm-sans/latin-800.css';
+import '@fontsource/syne/latin-700.css';
+import '@fontsource/syne/latin-800.css';
 import './globals.css';
 import { Toaster } from 'sonner';
 import SiteShell from './components/SiteShell';
