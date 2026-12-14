@@ -5,12 +5,34 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 
-const NAV_ITEMS = [
+const LEFT_NAV_ITEMS = [
   { href: '/work/concerts', label: 'Live', match: (p) => p.startsWith('/work/concerts') },
   { href: '/work/portraits', label: 'Portrait', match: (p) => p.startsWith('/work/portraits') },
+];
+
+const RIGHT_NAV_ITEMS = [
   { href: '/about', label: 'About', match: (p) => p === '/about' },
   { href: '/contact', label: 'Contact', match: (p) => p === '/contact' },
 ];
+
+const ALL_NAV_ITEMS = [...LEFT_NAV_ITEMS, ...RIGHT_NAV_ITEMS];
+
+function NavLinkList({ items, pathname, align }) {
+  return (
+    <ul className={`nav-links nav-links--${align}`}>
+      {items.map((item) => (
+        <li key={item.href}>
+          <Link
+            href={item.href}
+            className={`nav-link ${item.match(pathname) ? 'active' : ''}`}
+          >
+            {item.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function ClientNav() {
   const [openPath, setOpenPath] = useState(null);
@@ -33,25 +55,14 @@ export default function ClientNav() {
   return (
     <>
       <header className="navbar">
-        <div className="nav-inner">
+        <nav className="nav-inner" aria-label="Primary Navigation">
+          <NavLinkList items={LEFT_NAV_ITEMS} pathname={pathname} align="left" />
+
           <Link href="/" className="nav-logo">
             Ben Power
           </Link>
 
-          <nav aria-label="Primary Navigation">
-            <ul className="nav-links">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className={`nav-link ${item.match(pathname) ? 'active' : ''}`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <NavLinkList items={RIGHT_NAV_ITEMS} pathname={pathname} align="right" />
 
           <button
             type="button"
@@ -62,12 +73,12 @@ export default function ClientNav() {
           >
             {isOpen ? <X size={20} strokeWidth={1.6} /> : <Menu size={20} strokeWidth={1.6} />}
           </button>
-        </div>
+        </nav>
       </header>
 
       {isOpen && (
         <div className="mobile-nav-overlay" role="dialog" aria-label="Mobile Navigation">
-          {NAV_ITEMS.map((item) => (
+          {ALL_NAV_ITEMS.map((item) => (
             <Link
               key={item.href}
               href={item.href}

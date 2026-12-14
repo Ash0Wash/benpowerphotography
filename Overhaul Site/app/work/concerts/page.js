@@ -1,5 +1,4 @@
-import Link from 'next/link';
-import ProtectedImage from '../../components/ProtectedImage';
+import EditorialIndexGrid from '../../components/EditorialIndexGrid';
 import { concerts } from '../../../lib/archiveData';
 
 export const metadata = {
@@ -19,35 +18,31 @@ const PORTRAIT_COVER_SLUGS = new Set([
   'underscores',
 ]);
 
-export default function Concerts() {
-  return (
-    <div className="container gallery-wall">
-      <div className="tile-grid-3">
-        {concerts.map((c, idx) => {
-          const imgStyle =
-            c.imgStyle ||
-            (PORTRAIT_COVER_SLUGS.has(c.slug) ? { objectPosition: 'center 25%' } : undefined);
+function splitShowTitle(name) {
+  const atIndex = name.indexOf(' @ ');
+  if (atIndex === -1) return { title: name, meta: null };
+  return {
+    title: name.slice(0, atIndex),
+    meta: `@ ${name.slice(atIndex + 3)}`,
+  };
+}
 
-          return (
-            <Link href={`/work/concerts/${c.slug}`} className="tile-card" key={c.slug}>
-              <div className="tile-card-image">
-                <ProtectedImage
-                  src={c.cover}
-                  alt={c.name}
-                  fill
-                  priority={idx < 6}
-                  quality={80}
-                  sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"
-                  imgStyle={imgStyle}
-                />
-              </div>
-              <div className="tile-card-overlay">
-                <span className="tile-card-title">{c.name}</span>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-    </div>
-  );
+export default function Concerts() {
+  const items = concerts.map((c) => {
+    const { title, meta } = splitShowTitle(c.name);
+    const imgStyle =
+      c.imgStyle ||
+      (PORTRAIT_COVER_SLUGS.has(c.slug) ? { objectPosition: 'center 25%' } : undefined);
+
+    return {
+      href: `/work/concerts/${c.slug}`,
+      title,
+      meta,
+      alt: c.name,
+      cover: c.cover,
+      imgStyle,
+    };
+  });
+
+  return <EditorialIndexGrid title="Live" items={items} />;
 }

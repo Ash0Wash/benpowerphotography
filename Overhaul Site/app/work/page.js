@@ -1,5 +1,4 @@
-import Link from 'next/link';
-import ProtectedImage from '../components/ProtectedImage';
+import EditorialIndexGrid from '../components/EditorialIndexGrid';
 
 export const metadata = {
   title: 'Work',
@@ -8,33 +7,19 @@ export const metadata = {
 };
 
 const categories = [
-  { name: 'Live', slug: 'concerts', cover: '/images/concerts/cover.jpg' },
-  { name: 'Portrait', slug: 'portraits', cover: '/images/portraits/cover.jpg' },
-  { name: 'Street', slug: 'street-photography', cover: '/images/street-photography/cover.jpg' },
-  { name: 'Cars', slug: 'cars', cover: '/images/cars/cover.jpg' },
+  { href: '/work/concerts', title: 'Live', cover: '/images/concerts/cover.jpg' },
+  { href: '/work/portraits', title: 'Portrait', cover: '/images/portraits/cover.jpg' },
+  { href: '/work/street-photography', title: 'Street', cover: '/images/street-photography/cover.jpg' },
+  { href: '/work/cars', title: 'Cars', cover: '/images/cars/cover.jpg' },
 ];
 
 export default function Work() {
   return (
-    <div className="container gallery-wall">
-      <div className="tile-grid-2">
-        {categories.map((cat, idx) => (
-          <Link href={`/work/${cat.slug}`} className="tile-card" key={cat.slug}>
-            <div className="tile-card-image">
-              <ProtectedImage
-                src={cat.cover}
-                alt={cat.name}
-                fill
-                priority={idx < 4}
-                sizes="(max-width: 560px) 100vw, 50vw"
-              />
-            </div>
-            <div className="tile-card-overlay">
-              <span className="tile-card-title">{cat.name}</span>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </div>
+    <EditorialIndexGrid
+      title="Work"
+      items={categories}
+      columns={2}
+      alwaysShowLabels
+    />
   );
 }
